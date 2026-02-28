@@ -37,10 +37,13 @@ onMounted(() => {
   }, 5000); // setiap 5 detik
 });
 
+const BASE_URL = import.meta.env.VITE_BASE_URL;
 const fetchRoute = async () => {
   const res = await axios.post(
-    `http://127.0.0.1:8000/evacuate?start=${start.value}&end=${end.value}`,
+    `${BASE_URL}/evacuate?start=${start.value}&end=${end.value}`,
   );
+  console.log(BASE_URL);
+  console.log(res.data);
 
   hazardLayer.clearLayers();
 
@@ -80,7 +83,7 @@ const fetchRoute = async () => {
   map.fitBounds(safestPolyline.getBounds());
 };
 
-const nodes = ref(["A", "B", "C", "D", "E"]);
+const nodes = ref(Array.from({ length: 25 }, (_, i) => `N${i + 1}`));
 const start = ref(null);
 const end = ref(null);
 </script>
